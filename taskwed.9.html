@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Time Zone Pakistan - Online Store</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f2f2; padding: 20px; margin: 0; }
+  h1 { text-align: center; margin-bottom: 15px; }
+  .buttons { text-align: center; margin-bottom: 25px; }
+  .buttons button {
+    padding: 10px 18px; margin: 5px; border: none;
+    background: black; color: white; border-radius: 20px;
+    cursor: pointer; font-size: 14px;
+  }
+  .buttons button:hover { background: #ff6600; }
+  .container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .card {
+    background: white; width: 220px; border-radius: 10px;
+    overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center; padding-bottom: 15px;
+  }
+  .card img { width: 100%; height: 200px; object-fit: cover; }
+  .card h3 { margin: 10px 0 5px; font-size: 18px; }
+  .card .cat { font-size: 12px; color: gray; margin: 0; }
+  .card p { color: green; font-weight: bold; font-size: 16px; margin: 5px 0 0; }
+</style>
+</head>
+<body>
+
+<h1>Time Zone Pakistan</h1>
+
+<div class="buttons">
+  <button onclick="filterBy('all')">All</button>
+  <button onclick="filterBy('cycle')">cycles</button>
+  <button onclick="filterBy('scuties')">scuties</button>
+  <button onclick="filterBy('bike')">bikes</button>
+  <button onclick="filterBy('cars')">Cars</button>
+</div>
+
+<div class="container"></div>
+
+<script>
+  let products = [
+    { prdImg: "https://cdn.shopify.com/s/files/1/0628/5547/9548/files/ARCUS26CharcoalGrey_533x.jpg?v=1773144304",
+      proTitle: "road bicycle", proPrice: 4500, proCategory: "cycle" },
+    { prdImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbPvKgLqxaw5wF69a9IWdPYgXbWsgrlwczgi_TmcF3Hw&s",
+      proTitle: "road bicycle black", proPrice: 6200, proCategory: "cycle" },
+    { prdImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_1BnLOUNdp7ApyaCcCKMp4M5BZZzbPnl-6na3EmsISw&s=10",
+      proTitle: "colorful bicycle", proPrice: 3800, proCategory: "cycle" },
+    { prdImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTuO-zUi5XaVOLkOIxXB2qhwyTiGJM38VOMzOvx5ceMUZLGQLiqFzRqxj_&s=10",
+      proTitle: "black cycle", proPrice: 8500, proCategory: "cycle" },
+
+    { prdImg: "https://toyishland.com/wp-content/uploads/2022/10/01.jpg",
+      proTitle: "Yamah bike", proPrice: 285000, proCategory: "bike" },
+    { prdImg: "https://toyishland.com/wp-content/uploads/2022/10/01.jpg",
+      proTitle: "Red 3d bike", proPrice: 210000, proCategory: "bike" },
+    { prdImg: "https://static.pakwheels.com/2025/12/cg150.jpg",
+      proTitle: "ktm bike", proPrice: 65000, proCategory: "bike" },
+    { prdImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS57MacQmWPtF2L4xy5hnaJzr51Bscm3ftAGw_PEV8Mdw&s",
+      proTitle: "heavy bike", proPrice: 55000, proCategory: "bike" },
+
+    { prdImg: "https://media.zigcdn.com/media/model/2026/Aug/rayzr-street-rally-tft-right-side-view_360x240.jpg",
+      proTitle: "electric scuti", proPrice: 125000, proCategory: "scuties" },
+    { prdImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJn8yMxTBBFyb8vtX9DbUGLMtaVh7tRe0rOtdjMVKFyZ-bCyJYYiVAXvVR&s=10",
+      proTitle: "electric bike white", proPrice: 98000, proCategory: "scuties" },
+    { prdImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2A6jHO0VVChioY8IDlxnU8iDPaKjaeodXjB_Pk9Evr3PSJhnbam6F7B0&s=10",
+      proTitle: "electric pink scooti", proPrice: 15500, proCategory: "scuties" },
+    { prdImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHunw7xbOCykuW_SNrVfDHBAmtR4MWbMw8NhmdIqIWp5cP5bB0k1JSTUQ&s=10",
+      proTitle: "scooti", proPrice: 450000, proCategory: "scuties" },
+
+    { prdImg: "https://i.ytimg.com/vi/DbOtHIrgQLE/maxresdefault.jpg",
+      proTitle: "Fortuner legender grs", proPrice: 14500000, proCategory: "cars" },
+    { prdImg: "https://aamotors.scene7.com/is/image/alabdulghanimotors/T9-V-8?wid=375&hei=667&fit=crop&align=0%2C0.2&dpr=on%2C1&qlt=80",
+      proTitle: "fortuner sigma Grs", proPrice: 32000000, proCategory: "cars" },
+    { prdImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5ch9u6O47ckfABUIVCEiEe5pQb8Pgn1V7GrYMqntX_Q&s=10",
+      proTitle: "Vigo dala black", proPrice: 12500000, proCategory: "cars" },
+    { prdImg: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQO1t3wfYNOwoFwm6EhwkaMuAXvSqA4WWLY70OPRkCOVcRliFwhcHuTN9w&s=10",
+      proTitle: "Honda civic x", proPrice: 11000000, proCategory: "cars" }
+  ];
+
+  let containerDiv = document.querySelector('.container');
+
+  function showCards(list) {
+    containerDiv.innerHTML = list.map(p => `
+      <div class="card">
+        <img src="${p.prdImg}" alt="${p.proTitle}">
+        <h3>${p.proTitle}</h3>
+        <p class="cat">${p.proCategory}</p>
+        <p>Rs. ${p.proPrice}</p>
+      </div>
+    `).join('');
+  }
+
+  function filterBy(category) {
+    if (category === 'all') {
+      showCards(products);
+    } else {
+      let filtered = products.filter(p => p.proCategory === category);
+      showCards(filtered);
+    }
+  }
+
+  filterBy('all');
+</script>
+
+</body>
+</html>
